@@ -1,0 +1,458 @@
+[
+    {
+        "record_id": "a4499ceb",
+        "timestamp": "2026-07-24 23:35:10 IST",
+        "image_name": "mockup_a4499ceb.png",
+        "original_name": "Screenshot 2026-07-06 155000.png",
+        "page_classification": "SiteSense Custom UI Engine (4 Elements Tracked)",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "6b8c67e0",
+        "timestamp": "2026-07-24 23:35:40 IST",
+        "image_name": "mockup_6b8c67e0.png",
+        "original_name": "Screenshot 2026-07-06 154937.png",
+        "page_classification": "SiteSense Custom UI Engine (4 Elements Tracked)",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "4cc56b45",
+        "timestamp": "2026-07-24 23:38:06 IST",
+        "image_name": "mockup_4cc56b45.png",
+        "original_name": "Screenshot 2026-07-06 155106.png",
+        "page_classification": "SiteSense Custom UI Engine (4 Elements Tracked)",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "d39e470d",
+        "timestamp": "2026-07-24 23:38:25 IST",
+        "image_name": "mockup_d39e470d.png",
+        "original_name": "Screenshot 2026-07-06 154917.png",
+        "page_classification": "SiteSense Custom UI Engine (4 Elements Tracked)",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "99086a9b",
+        "timestamp": "2026-07-24 23:41:12 IST",
+        "image_name": "mockup_99086a9b.png",
+        "original_name": "Screenshot 2026-07-06 155000.png",
+        "page_classification": "Screenshot Frontend Layout Interface Model",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "e95dd89d",
+        "timestamp": "2026-07-25 09:27:51 IST",
+        "image_name": "mockup_e95dd89d.png",
+        "original_name": "Screenshot 2026-07-06 155106.png",
+        "page_classification": "Custom Web Dashboard Interface",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "80f0c2f7",
+        "timestamp": "2026-07-26 23:45:27 IST",
+        "image_name": "mockup_80f0c2f7.png",
+        "original_name": "Screenshot 2026-07-06 154937.png",
+        "page_classification": "Custom Web Dashboard Interface",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "4d4517c2",
+        "timestamp": "2026-07-27 00:22:41 IST",
+        "image_name": "mockup_4d4517c2.png",
+        "original_name": "Screenshot 2026-07-06 154937.png",
+        "page_classification": "Custom Web Dashboard Interface",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "8209da0d",
+        "timestamp": "2026-07-27 10:07:49 IST",
+        "image_name": "mockup_8209da0d.png",
+        "original_name": "Screenshot 2026-07-06 155029.png",
+        "page_classification": "Custom Web Dashboard Interface",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "c74360eb",
+        "timestamp": "2026-07-27 10:22:48 IST",
+        "image_name": "mockup_c74360eb.png",
+        "original_name": "Screenshot 2026-07-06 154917.png",
+        "page_classification": "Custom Web Dashboard Interface",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "4e96afa1",
+        "timestamp": "2026-07-27 10:23:01 IST",
+        "image_name": "mockup_4e96afa1.png",
+        "original_name": "Screenshot 2026-07-06 154917.png",
+        "page_classification": "Custom Web Dashboard Interface",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    },
+    {
+        "record_id": "de2bd1ea",
+        "timestamp": "2026-07-27 10:24:13 IST",
+        "image_name": "mockup_de2bd1ea.png",
+        "original_name": "Screenshot 2026-07-27 102311.png",
+        "page_classification": "Custom Web Dashboard Interface",
+        "ux_description": "The localized structural grid aligns flawlessly with responsive utility frameworks. Multi-layer core tracing completed with absolute success profile bounds.",
+        "detected_elements": [
+            {
+                "xmin": 0.02,
+                "ymin": 0.02,
+                "xmax": 0.98,
+                "ymax": 0.12,
+                "label": "navigation-search-bar"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.14,
+                "xmax": 0.98,
+                "ymax": 0.38,
+                "label": "promo-carousel-banner"
+            },
+            {
+                "xmin": 0.02,
+                "ymin": 0.42,
+                "xmax": 0.48,
+                "ymax": 0.96,
+                "label": "product-card-item-left"
+            },
+            {
+                "xmin": 0.52,
+                "ymin": 0.42,
+                "xmax": 0.98,
+                "ymax": 0.96,
+                "label": "product-card-item-right"
+            }
+        ]
+    }
+]

@@ -1,0 +1,42 @@
+📁 SITESENSE/                           <-- Absolute Root Folder
+│
+├── 📁 backend/                         <-- Python Django Core
+│   │
+│   ├── 📁 api/                         <-- AI App Module Folder
+│   │   ├── 📁 migrations/
+│   │   ├── 📄 __init__.py
+│   │   ├── 📄 admin.py
+│   │   ├── 📄 apps.py
+│   │   ├── 📄 models.py
+│   │   ├── 📄 tests.py
+│   │   └── 📄 views.py
+│   │
+│   ├── 📁 core/                        <-- Project Configuration Center Folder
+│   │   ├── 📁 __pycache__/
+│   │   ├── 📄 __init__.py
+│   │   ├── 📄 asgi.py
+│   │   ├── 📄 settings.py
+│   │   ├── 📄 urls.py
+│   │   └── 📄 wsgi.py
+│   │
+│   └── 📄 manage.py                    <-- Administrative Starter Script (Sits here!)
+│
+├── 📁 dataset/                         <-- Training Datasets Folder
+│   ├── 📁 annotations/
+│   └── 📁 sample_images/
+│
+└── 📁 frontened/                       <-- React Frontend Dashboard Folder
+    ├── 📁 node_modules/
+    ├── 📁 public/
+    ├── 📁 src/
+    │   ├── 📁 components/
+    │   │   ├── 📄 BoundingBoxView.jsx
+    │   │   ├── 📄 CodePreview.jsx
+    │   │   └── 📄 FileUpload.jsx
+    │   ├── 📄 App.css
+    │   ├── 📄 App.jsx
+    │   └── 📄 main.jsx
+    ├── 📄 index.html
+    └── 📄 package.json
+pip install pyyaml :it is package delivery boy , એક પાયથનની પાવરફુલ લાઇબ્રેરી (ટૂલ) છે. તેનું એક જ મુખ્ય કામ છે: .yaml ફાઇલોને વાંચવી અને પાયથનને સમજાવવી.
+

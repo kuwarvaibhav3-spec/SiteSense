@@ -1,0 +1,29 @@
+# train: ../train/images
+# val: ../valid/images
+# test: ../test/images
+
+# nc: 8
+# names: ['button', 'field', 'heading', 'iframe', 'image', 'label', 'link', 'text']
+
+# roboflow:
+#   workspace: mrugank
+#   project: webpage-element-detection-iswmz
+#   version: 1
+#   license: CC BY 4.0
+#   url: https://universe.roboflow.com/mrugank/webpage-element-detection-iswmz/dataset/1
+
+path: C:/Study/sitesence_project/dataset
+train: train/images
+val: valid/images
+
+names:
+  0: navigation-search-bar
+  1: promo-carousel-banner
+  2: product-card-item-left
+  3: product-card-item-right
+  4: footer-section
+  5: sidebar-navigation-menu
+  6: login-form-container
+  7: video-player-frame
+  8: pagination-control-bar
+  9: text-heading-hero
