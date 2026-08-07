@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Menu, X, Sparkles, LayoutGrid, Cpu, ShieldCheck, GitCompare, History, Eye, User, LogOut, ArrowLeft } from "lucide-react";
+import { Menu, X, Sparkles, LayoutGrid, Cpu, ShieldCheck, GitCompare, History, Eye, User, LogOut, ArrowLeft, FileArchive } from "lucide-react";
 
 export default function MenuHeader() {
   const navigate = useNavigate();
@@ -24,6 +24,7 @@ export default function MenuHeader() {
     { name: "YOLOv8 Detection", path: "/yolov8-detection", icon: Sparkles },
     { name: "Model Pipeline", path: "/pipeline", icon: Cpu },
     { name: "UI/UX Audit", path: "/audit", icon: ShieldCheck },
+    { name: "Zip Detection", path: "/zip-detection", icon: FileArchive },
     { name: "UX Comparison", path: "/comparison", icon: GitCompare },
     { name: "History & Database", path: "/history", icon: History }
   ];
@@ -33,9 +34,13 @@ export default function MenuHeader() {
   };
 
   const handleLogout = () => {
-    //  Wipe ALL user session and audit data completely on logout
+    // Clear user auth session and active audit states, but preserve history records across logins
     sessionStorage.clear();
+    const historyBackup = localStorage.getItem("siteSense_local_history");
     localStorage.clear();
+    if (historyBackup) {
+      localStorage.setItem("siteSense_local_history", historyBackup);
+    }
     setUser(null);
     navigate("/");
   };

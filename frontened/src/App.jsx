@@ -8,6 +8,7 @@ import UxAudit from "./pages/UxAudit";
 import CodeGen from "./pages/CodeGen";
 import UxComparison from "./pages/UxComparison";
 import HomeLanding from "./pages/HomeLanding";
+import ZipDetection from "./pages/ZipDetection";
 
 
 export default function App() {
@@ -15,11 +16,9 @@ export default function App() {
     <Router>
       <Routes>
         {/*  Route 1: Home Dashboard Ingestion Hub */}
-
         <Route path="/" element={<HomeLanding />} />
-  <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard" element={<Dashboard />} />
 
-        
         {/*  Route 2: Interactive YOLOv8 Canvas Frame */}
         <Route path="/yolov8-detection" element={<Yolov8Detection />} />
         
@@ -37,6 +36,9 @@ export default function App() {
 
         {/*  Route 7: History Ingestion Vault Logs */}
         <Route path="/history" element={<HistoryVault />} />
+
+        {/*  Route 8: ZIP Codebase Auto-Fix & Refactor Inspector */}
+        <Route path="/zip-detection" element={<ZipDetection />} />
       </Routes>
     </Router>
   );

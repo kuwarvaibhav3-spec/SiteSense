@@ -3,7 +3,20 @@ import { FileText, ShieldCheck, AlertTriangle, CheckCircle, FileCheck } from "lu
 import MenuHeader from "../components/MenuHeader";
 
 export default function UxAudit() {
+  const [hasActiveScan, setHasActiveScan] = React.useState(false);
+  const [pageClassification, setPageClassification] = React.useState("Custom Web Interface");
 
+  React.useEffect(() => {
+    const cachedScreenshot = localStorage.getItem("siteSense_screenshot") || sessionStorage.getItem("siteSense_screenshot");
+    const cachedElements = localStorage.getItem("siteSense_detected_elements") || sessionStorage.getItem("siteSense_detected_elements");
+    const cachedClass = localStorage.getItem("siteSense_classification") || sessionStorage.getItem("siteSense_classification");
+    if (cachedScreenshot || cachedElements) {
+      setHasActiveScan(true);
+      if (cachedClass) setPageClassification(cachedClass);
+    } else {
+      setHasActiveScan(false);
+    }
+  }, []);
 
   const progressMetrics = [
     { title: "Visual Hierarchy", score: "95%", color: "#3b82f6", label: "Focal point guidance & scale ratio" },
@@ -18,6 +31,7 @@ export default function UxAudit() {
     "Excellent visual balance using slate dark header and crisp light cards.",
     "Consistently styled rounded buttons with standard focus ring contours."
   ];
+
   return (
     <div className="sitesense-audit-print-scope" style={{ backgroundColor: "#030712", color: "#f3f4f6", minHeight: "100vh", fontFamily: "Inter, sans-serif" }}>
       <MenuHeader />
@@ -34,7 +48,18 @@ export default function UxAudit() {
           </div>
         </div>
 
-        {/* SCORE CARD WORKSPACE */}
+        {!hasActiveScan ? (
+          <div style={{ backgroundColor: "#0b0f19", border: "1px solid rgba(255,255,255,0.05)", borderRadius: "24px", padding: "60px 32px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", gap: "16px" }}>
+            <ShieldCheck style={{ width: "48px", height: "48px", color: "#3b82f6" }} />
+            <h3 style={{ fontSize: "18px", fontWeight: "800", color: "#ffffff", margin: 0 }}>No Active Audit Scan Found</h3>
+            <p style={{ color: "#9ca3af", fontSize: "14px", maxWidth: "500px", margin: 0 }}>Please upload a website screenshot in the Vision Analyzer dashboard to run an automated UI/UX audit scorecard.</p>
+            <a href="/dashboard" style={{ marginTop: "12px", backgroundColor: "#2563eb", color: "#ffffff", padding: "10px 24px", borderRadius: "12px", fontSize: "13px", fontWeight: "700", textDecoration: "none" }}>
+              Go to Vision Analyzer
+            </a>
+          </div>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+            {/* SCORE CARD WORKSPACE */}
         <div style={{ display: "grid", gridTemplateColumns: "400px 1fr", gap: "32px", width: "100%", boxSizing: "border-box" }}>
 
           <div style={{ background: "linear-gradient(to bottom, #1e1b4b, #0f172a)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "24px", padding: "40px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
@@ -44,7 +69,7 @@ export default function UxAudit() {
 
             <div style={{ borderTop: "1px solid rgba(255,255,255,0.04)", width: "100%", paddingTop: "16px", display: "flex", justifyContent: "space-between", fontSize: "11px", fontFamily: "monospace", color: "#64748b" }}>
               <span>Website Type:</span>
-              <span style={{ color: "#ffffff", fontWeight: "bold" }}>Admin Data Dashboard</span>
+              <span style={{ color: "#ffffff", fontWeight: "bold" }}>{pageClassification}</span>
             </div>
           </div>
 
@@ -115,6 +140,8 @@ export default function UxAudit() {
           </div>
 
         </div>
+          </div>
+        )}
 
       </div>
     </div>

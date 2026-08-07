@@ -130,6 +130,15 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup", onS
         email: formData.email
       };
 
+      // Wipe previous session/audit data so previous audit work is never seen on new login
+      ["siteSense_screenshot", "siteSense_detected_elements", "siteSense_classification", "siteSense_ux_description", "siteSense_local_history"].forEach(k => {
+        localStorage.removeItem(k);
+        sessionStorage.removeItem(k);
+      });
+      const loginTime = Date.now().toString();
+      sessionStorage.setItem("siteSense_login_time", loginTime);
+      localStorage.setItem("siteSense_login_time", loginTime);
+
       sessionStorage.setItem("sitesense_user", JSON.stringify(user));
       if (formData.rememberMe) {
         localStorage.setItem("sitesense_user", JSON.stringify(user));
@@ -147,6 +156,16 @@ export default function AuthModal({ isOpen, onClose, initialMode = "signup", onS
         name: mode === "signup" ? formData.fullName : formData.email.split("@")[0],
         email: formData.email
       };
+
+      // Wipe previous session/audit data so previous audit work is never seen on new login
+      ["siteSense_screenshot", "siteSense_detected_elements", "siteSense_classification", "siteSense_ux_description", "siteSense_local_history"].forEach(k => {
+        localStorage.removeItem(k);
+        sessionStorage.removeItem(k);
+      });
+      const loginTime = Date.now().toString();
+      sessionStorage.setItem("siteSense_login_time", loginTime);
+      localStorage.setItem("siteSense_login_time", loginTime);
+
       sessionStorage.setItem("sitesense_user", JSON.stringify(fallbackUser));
       setIsSubmitting(false);
       setIsSuccess(true);

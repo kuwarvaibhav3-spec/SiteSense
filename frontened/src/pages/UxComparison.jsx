@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { GitCompare, CheckCircle, AlertTriangle, ArrowRight, Eye, ShieldCheck, Sparkles, Layers, RefreshCw, Code, Copy, Check } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { GitCompare, CheckCircle, AlertTriangle, ArrowRight, Eye, ShieldCheck, Sparkles, Layers, RefreshCw, Code, Copy, Check, Upload } from "lucide-react";
 import MenuHeader from "../components/MenuHeader";
 import BoundingBoxView from "../components/BoundingBoxView";
 
@@ -46,6 +47,7 @@ const ScoreCircle = ({ score, label, color1, color2 }) => {
 };
 
 export default function UxComparison() {
+  const navigate = useNavigate();
   const [originalImage, setOriginalImage] = useState("");
   const [detectedElements, setDetectedElements] = useState([]);
   const [pageClassification, setPageClassification] = useState("Custom UI Mockup");
@@ -57,17 +59,21 @@ export default function UxComparison() {
   const deltaPoints = improvedScore - originalScore;
 
   useEffect(() => {
-    const savedScreenshot = localStorage.getItem("siteSense_screenshot");
-    const savedElements = localStorage.getItem("siteSense_detected_elements");
-    const savedClassification = localStorage.getItem("siteSense_classification");
+    const savedScreenshot = localStorage.getItem("siteSense_screenshot") || sessionStorage.getItem("siteSense_screenshot");
+    const savedElements = localStorage.getItem("siteSense_detected_elements") || sessionStorage.getItem("siteSense_detected_elements");
+    const savedClassification = localStorage.getItem("siteSense_classification") || sessionStorage.getItem("siteSense_classification");
 
-    if (savedScreenshot) setOriginalImage(savedScreenshot);
+    if (savedScreenshot) setOriginalImage(savedScreenshot); else setOriginalImage("");
     if (savedElements) {
       try {
         setDetectedElements(JSON.parse(savedElements));
-      } catch (e) {}
+      } catch (e) {
+        setDetectedElements([]);
+      }
+    } else {
+      setDetectedElements([]);
     }
-    if (savedClassification) setPageClassification(savedClassification);
+    if (savedClassification) setPageClassification(savedClassification); else setPageClassification("");
   }, []);
 
   const improvedCodeSnippet = `/*  SiteSense AI Optimized Component // High-Contrast & Responsive Matrix */
@@ -132,182 +138,154 @@ export default function OptimizedComponentView() {
               Compare your original uploaded mockup side-by-side with the AI-optimized, WCAG-compliant redesign.
             </p>
           </div>
-
-          {/* Delta Score Pill */}
-          <div style={{
-            backgroundColor: "rgba(16,185,129,0.08)",
-            border: "1px solid rgba(16,185,129,0.25)",
-            padding: "12px 24px",
-            borderRadius: "16px",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-end",
-            gap: "2px",
-            boxShadow: "0 0 25px rgba(16,185,129,0.15)"
-          }}>
-            <span style={{ fontSize: "10px", color: "#94a3b8", fontWeight: "700", fontFamily: "monospace" }}>OVERALL UX IMPROVEMENT</span>
-            <span style={{ color: "#10b981", fontSize: "22px", fontWeight: "900", fontFamily: "monospace" }}>
-              +{deltaPoints} Points (+23%)
-            </span>
-          </div>
         </div>
 
-        {/* 🖼️ SIDE-BY-SIDE BEFORE / AFTER COMPARISON CANVAS */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", width: "100%", boxSizing: "border-box" }}>
-
-          {/* LEFT: ORIGINAL UPLOADED MOCKUP */}
+        {/* 🖼️ MAIN CONTENT: EMPTY UPLOAD STATE OR ACTIVE COMPARISON CANVAS */}
+        {!originalImage ? (
           <div style={{
-            backgroundColor: "rgba(11, 15, 25, 0.4)",
-            border: "1px solid rgba(239,68,68,0.2)",
+            backgroundColor: "#0b0f19",
+            border: "1px dashed rgba(239, 68, 68, 0.3)",
             borderRadius: "24px",
-            padding: "28px",
+            padding: "64px 24px",
             display: "flex",
             flexDirection: "column",
-            gap: "20px"
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            gap: "18px",
+            width: "100%",
+            boxSizing: "border-box"
           }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "16px" }}>
-              <div>
-                <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#ef4444", fontWeight: "800", letterSpacing: "0.5px" }}>● BEFORE: ORIGINAL MOCKUP</span>
-                <h3 style={{ fontSize: "16px", fontWeight: "800", color: "#ffffff", margin: "4px 0 0" }}>{pageClassification}</h3>
-              </div>
-              <ScoreCircle score={originalScore} label="Original Score" color1="#ef4444" color2="#f59e0b" />
-            </div>
-
-            {/* Original Image Frame */}
             <div style={{
-              backgroundColor: "#030712",
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: "16px",
-              padding: "16px",
-              minHeight: "360px",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center"
+              width: "64px", height: "64px", borderRadius: "20px",
+              backgroundColor: "rgba(239, 68, 68, 0.12)",
+              border: "1px solid rgba(239, 68, 68, 0.3)",
+              display: "flex", alignItems: "center", justifyContent: "center"
             }}>
-              {originalImage ? (
-                <BoundingBoxView screenshot={originalImage} boxes={detectedElements} allowExpand={true} />
-              ) : (
-                <div style={{ textAlign: "center", color: "#6b7280", padding: "40px 20px" }}>
-                  <Eye style={{ width: "32px", height: "32px", color: "#ef4444", marginBottom: "12px" }} />
-                  <p style={{ fontSize: "13px", margin: 0 }}>No active upload found. Upload an image on Vision Analyzer.</p>
-                </div>
-              )}
+              <Upload style={{ width: "30px", height: "30px", color: "#ef4444" }} />
             </div>
 
-            {/* Identified Issues */}
-            <div style={{ backgroundColor: "rgba(239,68,68,0.04)", border: "1px solid rgba(239,68,68,0.15)", borderRadius: "12px", padding: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
-              <span style={{ fontSize: "11px", fontWeight: "800", color: "#ef4444", display: "flex", alignItems: "center", gap: "6px" }}>
-                <AlertTriangle style={{ width: "13px", height: "13px" }} /> Original Design Flaws
-              </span>
-              <ul style={{ margin: 0, paddingLeft: "16px", fontSize: "11px", color: "#9ca3af", lineHeight: "1.6" }}>
-                <li>Secondary legend text contrast falls below 4.5:1 WCAG minimum threshold.</li>
-                <li>Tight button padding restricts touch target area on mobile viewports.</li>
-              </ul>
-            </div>
+            <h3 style={{ fontSize: "22px", fontWeight: "900", color: "#ffffff", margin: 0 }}>
+              No UI Mockup Image Uploaded
+            </h3>
+            <p style={{ fontSize: "14px", color: "#9ca3af", maxWidth: "500px", margin: 0, lineHeight: "1.6" }}>
+              Please upload a wireframe layout or webpage screenshot on the Vision Analyzer Dashboard first to generate the before &amp; after UI/UX comparison report.
+            </p>
+
+            <button
+              onClick={() => navigate("/dashboard")}
+              style={{
+                display: "flex", alignItems: "center", gap: "8px",
+                backgroundColor: "#2563eb", border: "none", color: "#ffffff",
+                padding: "14px 28px", borderRadius: "14px", fontSize: "14px", fontWeight: "800",
+                cursor: "pointer", boxShadow: "0 0 24px rgba(37, 99, 235, 0.4)", marginTop: "8px",
+                transition: "all 0.2s ease"
+              }}
+            >
+              <Upload style={{ width: "16px", height: "16px" }} />
+              Upload Image on Vision Analyzer
+              <ArrowRight style={{ width: "16px", height: "16px" }} />
+            </button>
           </div>
+        ) : (
+          /* SIDE-BY-SIDE BEFORE / AFTER COMPARISON CANVAS */
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "32px", width: "100%", boxSizing: "border-box" }}>
 
-          {/* RIGHT: AI-OPTIMIZED REDESIGN VARIANT */}
-          <div style={{
-            backgroundColor: "rgba(11, 15, 25, 0.4)",
-            border: "1px solid rgba(16,185,129,0.2)",
-            borderRadius: "24px",
-            padding: "28px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "20px"
-          }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "16px" }}>
-              <div>
-                <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#10b981", fontWeight: "800", letterSpacing: "0.5px" }}>★ AFTER: AI REDESIGN VARIANT</span>
-                <h3 style={{ fontSize: "16px", fontWeight: "800", color: "#ffffff", margin: "4px 0 0" }}>WCAG 2.1 Compliant Layout</h3>
+            {/* LEFT: ORIGINAL UPLOADED MOCKUP */}
+            <div style={{
+              backgroundColor: "rgba(11, 15, 25, 0.4)",
+              border: "1px solid rgba(239,68,68,0.2)",
+              borderRadius: "24px",
+              padding: "28px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px"
+            }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "16px" }}>
+                <div>
+                  <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#ef4444", fontWeight: "800", letterSpacing: "0.5px" }}>● BEFORE: ORIGINAL MOCKUP</span>
+                  <h3 style={{ fontSize: "16px", fontWeight: "800", color: "#ffffff", margin: "4px 0 0" }}>{pageClassification}</h3>
+                </div>
+                <ScoreCircle score={originalScore} label="Original Score" color1="#ef4444" color2="#f59e0b" />
               </div>
-              <ScoreCircle score={improvedScore} label="Optimized Score" color1="#10b981" color2="#3b82f6" />
+
+              {/* Original Image Frame */}
+              <div style={{
+                backgroundColor: "#030712",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "16px",
+                padding: "16px",
+                minHeight: "360px",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center"
+              }}>
+                <BoundingBoxView screenshot={originalImage} boxes={detectedElements} allowExpand={true} />
+              </div>
+
+              {/* Identified Issues */}
+              <div style={{ backgroundColor: "rgba(239,68,68,0.04)", border: "1px solid rgba(239,68,68,0.15)", borderRadius: "12px", padding: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                <span style={{ fontSize: "11px", fontWeight: "800", color: "#ef4444", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <AlertTriangle style={{ width: "13px", height: "13px" }} /> Original Design Flaws
+                </span>
+                <ul style={{ margin: 0, paddingLeft: "16px", fontSize: "11px", color: "#9ca3af", lineHeight: "1.6" }}>
+                  <li>Secondary legend text contrast falls below 4.5:1 WCAG minimum threshold.</li>
+                  <li>Tight button padding restricts touch target area on mobile viewports.</li>
+                </ul>
+              </div>
             </div>
 
-            {/* Improved Image Frame */}
+            {/* RIGHT: AI-OPTIMIZED REDESIGN VARIANT */}
             <div style={{
-              backgroundColor: "#030712",
+              backgroundColor: "rgba(11, 15, 25, 0.4)",
               border: "1px solid rgba(16,185,129,0.2)",
-              borderRadius: "16px",
-              padding: "16px",
-              minHeight: "360px",
+              borderRadius: "24px",
+              padding: "28px",
               display: "flex",
-              justifyContent: "center",
-              alignItems: "center"
+              flexDirection: "column",
+              gap: "20px"
             }}>
-              {originalImage ? (
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "16px" }}>
+                <div>
+                  <span style={{ fontSize: "10px", fontFamily: "monospace", color: "#10b981", fontWeight: "800", letterSpacing: "0.5px" }}>★ AFTER: AI REDESIGN VARIANT</span>
+                  <h3 style={{ fontSize: "16px", fontWeight: "800", color: "#ffffff", margin: "4px 0 0" }}>WCAG 2.1 Compliant Layout</h3>
+                </div>
+                <ScoreCircle score={improvedScore} label="Optimized Score" color1="#10b981" color2="#3b82f6" />
+              </div>
+
+              {/* Improved Image Frame */}
+              <div style={{
+                backgroundColor: "#030712",
+                border: "1px solid rgba(16,185,129,0.2)",
+                borderRadius: "16px",
+                padding: "16px",
+                minHeight: "360px",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center"
+              }}>
                 <div style={{ position: "relative", width: "100%", height: "100%" }}>
                   <div style={{ position: "absolute", top: "12px", left: "12px", zIndex: 20, backgroundColor: "rgba(16,185,129,0.9)", color: "#ffffff", padding: "4px 10px", borderRadius: "6px", fontSize: "10px", fontWeight: "800", fontFamily: "monospace", pointerEvents: "none" }}>
                     ✓ High-Contrast Filter Active
                   </div>
                   <BoundingBoxView screenshot={originalImage} boxes={[]} allowExpand={true} imageFilter="contrast(1.2) brightness(1.08) saturate(1.15)" />
                 </div>
-              ) : (
-                <div style={{ textAlign: "center", color: "#6b7280", padding: "40px 20px" }}>
-                  <Sparkles style={{ width: "32px", height: "32px", color: "#10b981", marginBottom: "12px" }} />
-                  <p style={{ fontSize: "13px", margin: 0 }}>Redesign variant active.</p>
-                </div>
-              )}
-            </div>
-
-            {/* Applied Enhancements */}
-            <div style={{ backgroundColor: "rgba(16,185,129,0.04)", border: "1px solid rgba(16,185,129,0.15)", borderRadius: "12px", padding: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
-              <span style={{ fontSize: "11px", fontWeight: "800", color: "#10b981", display: "flex", alignItems: "center", gap: "6px" }}>
-                <CheckCircle style={{ width: "13px", height: "13px" }} /> Applied Design Enhancements
-              </span>
-              <ul style={{ margin: 0, paddingLeft: "16px", fontSize: "11px", color: "#9ca3af", lineHeight: "1.6" }}>
-                <li>WCAG 4.5:1 ratio contrast applied to text &amp; background fields.</li>
-                <li>Dynamic touch padding (<code style={{ color: "#10b981" }}>py-3.5 px-6</code>) applied to all interactive buttons.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
-        {/*  GENERATED REDESIGN COMPONENT CODE SUITE */}
-        <div style={{
-          backgroundColor: "#0b0f19",
-          border: "1px solid rgba(59,130,246,0.2)",
-          borderRadius: "24px",
-          padding: "32px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "20px"
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "16px" }}>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Code style={{ width: "18px", height: "18px", color: "#60a5fa" }} />
-                <h3 style={{ fontSize: "16px", fontWeight: "800", color: "#ffffff", margin: 0 }}>AI-Generated Redesign Component Code</h3>
               </div>
-              <p style={{ color: "#94a3b8", fontSize: "12px", margin: "4px 0 0" }}>Production-ready React &amp; Tailwind CSS output reflecting all UI/UX fixes.</p>
+
+              {/* Applied Enhancements */}
+              <div style={{ backgroundColor: "rgba(16,185,129,0.04)", border: "1px solid rgba(16,185,129,0.15)", borderRadius: "12px", padding: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                <span style={{ fontSize: "11px", fontWeight: "800", color: "#10b981", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <CheckCircle style={{ width: "13px", height: "13px" }} /> Applied Design Enhancements
+                </span>
+                <ul style={{ margin: 0, paddingLeft: "16px", fontSize: "11px", color: "#9ca3af", lineHeight: "1.6" }}>
+                  <li>WCAG 4.5:1 ratio contrast applied to text &amp; background fields.</li>
+                  <li>Dynamic touch padding (<code style={{ color: "#10b981" }}>py-3.5 px-6</code>) applied to all interactive buttons.</li>
+                </ul>
+              </div>
             </div>
 
-            <button
-              onClick={handleCopyCode}
-              style={{
-                backgroundColor: copiedCode ? "rgba(16,185,129,0.15)" : "rgba(59,130,246,0.15)",
-                border: copiedCode ? "1px solid #10b981" : "1px solid #3b82f6",
-                color: copiedCode ? "#10b981" : "#ffffff",
-                padding: "8px 18px",
-                borderRadius: "10px",
-                fontSize: "12px",
-                fontWeight: "700",
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "6px"
-              }}
-            >
-              {copiedCode ? <Check style={{ width: "14px", height: "14px" }} /> : <Copy style={{ width: "14px", height: "14px" }} />}
-              {copiedCode ? "Copied!" : "Copy Redesign Code"}
-            </button>
           </div>
-
-          <div style={{ backgroundColor: "#030712", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "14px", padding: "20px", maxHeight: "350px", overflow: "auto" }}>
-            <pre style={{ margin: 0 }}><code style={{ fontFamily: "monospace", fontSize: "12px", color: "#a6adc8", whiteSpace: "pre-wrap" }}>{improvedCodeSnippet}</code></pre>
-          </div>
-        </div>
+        )}
 
       </div>
     </div>

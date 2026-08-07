@@ -4,17 +4,25 @@ import MenuHeader from "../components/MenuHeader";
 
 export default function ModelPipeline() {
   const [activeStepId, setActiveStepId] = useState("yolo");
-  const [liveCount, setLiveCount] = useState(5);
-  const [liveClass, setLiveClassification] = useState("SiteSense Layout Tracing Frame Nodes");
-  const [liveDescription, setLiveDescription] = useState("The structural layout matrix was parsed cleanly via production weights. Cloud syncer connected.");
+  const [liveCount, setLiveCount] = useState(0);
+  const [liveClass, setLiveClassification] = useState("No Active Scan");
+  const [liveDescription, setLiveDescription] = useState("No active audit scan found for current session. Upload a screenshot in Vision Analyzer to view model pipeline telemetry.");
 
   useEffect(() => {
     const cachedElements = localStorage.getItem("siteSense_detected_elements");
     const cachedClass = localStorage.getItem("siteSense_classification");
     const cachedDescription = localStorage.getItem("siteSense_ux_description");
-    if (cachedElements) setLiveCount(JSON.parse(cachedElements).length);
-    if (cachedClass) setLiveClassification(cachedClass);
-    if (cachedDescription) setLiveDescription(cachedDescription);
+    if (cachedElements) {
+      try {
+        setLiveCount(JSON.parse(cachedElements).length);
+      } catch (e) {
+        setLiveCount(0);
+      }
+    } else {
+      setLiveCount(0);
+    }
+    if (cachedClass) setLiveClassification(cachedClass); else setLiveClassification("No Active Scan");
+    if (cachedDescription) setLiveDescription(cachedDescription); else setLiveDescription("No active audit scan found for current session. Upload a screenshot in Vision Analyzer to view model pipeline telemetry.");
   }, []);
 
   const pipelineLogDatabase = {

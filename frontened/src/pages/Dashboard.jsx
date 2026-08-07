@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Upload, RefreshCw, Sparkles, LayoutGrid, Cpu, ShieldCheck, Code, GitCompare, History, FileText, CheckCircle2, Eye, ShieldAlert, PlusCircle, X } from "lucide-react";
+import { Upload, RefreshCw, Sparkles, LayoutGrid, Cpu, ShieldCheck, Code, GitCompare, History, FileText, CheckCircle2, Eye, ShieldAlert, PlusCircle, X, FileArchive } from "lucide-react";
 import MenuHeader from "../components/MenuHeader";
 import FileUpload from "../components/FileUpload";
 import BoundingBoxView from "../components/BoundingBoxView";
@@ -19,14 +19,44 @@ export default function Dashboard() {
   // Track selected presentation sample preset index (presets removed)
   const [selectedPresetIdx, setSelectedPresetIdx] = useState(-1); // Default no preset active
 
+  const [zipData, setZipData] = useState(null);
+  const [selectedZipDiffIdx, setSelectedZipDiffIdx] = useState(0);
+
   // Category filter state parameters for the lower Suggestions Panel
   const [activeCategoryFilter, setActiveCategoryFilter] = useState("all");
 
   // Tab State parameters for code compiler tabs
   const [codeMode, setCodeMode] = useState("Full");
   const [copied, setCopied] = useState(false);
-  const [downloading, setDownloading] = useState(false);
   const [showNewAuditModal, setShowNewAuditModal] = useState(false);
+
+  React.useEffect(() => {
+    const cachedZip = localStorage.getItem("siteSense_zip_data") || sessionStorage.getItem("siteSense_zip_data");
+    const cachedScreenshot = localStorage.getItem("siteSense_screenshot") || sessionStorage.getItem("siteSense_screenshot");
+    const cachedElements = localStorage.getItem("siteSense_detected_elements") || sessionStorage.getItem("siteSense_detected_elements");
+
+    if (cachedZip) {
+      try {
+        setZipData(JSON.parse(cachedZip));
+        setPreviewUrl("ZIP_ARCHIVE_ACTIVE");
+        setUploadSuccess(true);
+      } catch (e) {}
+    } else if (cachedScreenshot && cachedElements) {
+      setPreviewUrl(cachedScreenshot);
+      setCustomScreenshot(cachedScreenshot);
+      try {
+        setCustomDetectedElements(JSON.parse(cachedElements));
+      } catch (e) {}
+      setUploadSuccess(true);
+    } else {
+      setPreviewUrl("");
+      setCustomScreenshot(null);
+      setCustomDetectedElements(null);
+      setUploadSuccess(false);
+      setSelectedPresetIdx(-1);
+      setZipData(null);
+    }
+  }, []);
 
   const samplePresets = [
     {
@@ -135,18 +165,32 @@ export default function Dashboard() {
   };
 
   const handleUploadSuccess = (data) => {
-    const imageToDisplay = data.selectedImage || data.image;
-    setCustomDetectedElements(data.detected_elements);
-    setCustomScreenshot(imageToDisplay);
-    setPreviewUrl(imageToDisplay);
-    setUploadSuccess(true);
-    setSelectedPresetIdx(-1);
+    if (data.ingestion_mode === "zip") {
+      setZipData(data);
+      setPreviewUrl("ZIP_ARCHIVE_ACTIVE");
+      setUploadSuccess(true);
+      setSelectedPresetIdx(-1);
+      setSelectedZipDiffIdx(0);
+      localStorage.setItem("siteSense_zip_data", JSON.stringify(data));
+      localStorage.setItem("siteSense_detected_elements", JSON.stringify(data.detected_elements || []));
+      localStorage.setItem("siteSense_classification", data.page_classification || "ZIP Project Archive");
+      localStorage.setItem("siteSense_ux_description", data.ux_description || "");
+      if (data.download_url) localStorage.setItem("siteSense_zip_download", data.download_url);
+    } else {
+      setZipData(null);
+      localStorage.removeItem("siteSense_zip_data");
+      const imageToDisplay = data.selectedImage || data.image;
+      setCustomDetectedElements(data.detected_elements);
+      setCustomScreenshot(imageToDisplay);
+      setPreviewUrl(imageToDisplay);
+      setUploadSuccess(true);
+      setSelectedPresetIdx(-1);
 
-    // Save to local storage for downstream consumption across all pages
-    localStorage.setItem("siteSense_detected_elements", JSON.stringify(data.detected_elements));
-    localStorage.setItem("siteSense_classification", data.page_classification || "Custom Layout Scan");
-    localStorage.setItem("siteSense_ux_description", data.ux_description || "");
-    localStorage.setItem("siteSense_screenshot", imageToDisplay);
+      localStorage.setItem("siteSense_detected_elements", JSON.stringify(data.detected_elements));
+      localStorage.setItem("siteSense_classification", data.page_classification || "Custom Layout Scan");
+      localStorage.setItem("siteSense_ux_description", data.ux_description || "");
+      localStorage.setItem("siteSense_screenshot", imageToDisplay);
+    }
   };
 
   const selectPreset = (idx) => {
@@ -155,6 +199,8 @@ export default function Dashboard() {
     setUploadSuccess(true);
     setCustomDetectedElements(null);
     setCustomScreenshot(null);
+    setZipData(null);
+    localStorage.removeItem("siteSense_zip_data");
 
     localStorage.setItem("siteSense_detected_elements", JSON.stringify(samplePresets[idx].elements));
     localStorage.setItem("siteSense_classification", samplePresets[idx].classification);
@@ -165,6 +211,14 @@ export default function Dashboard() {
   const handleAssetPipelineSubmit = (e) => {
     if (e) e.preventDefault();
     setProcessing(true);
+
+    if (zipData || localStorage.getItem("siteSense_zip_data")) {
+      setTimeout(() => {
+        setProcessing(false);
+        navigate("/zip-detection");
+      }, 1000);
+      return;
+    }
 
     const chosenPreset = selectedPresetIdx >= 0 ? samplePresets[selectedPresetIdx] : null;
     const elementsToSave = chosenPreset
@@ -188,7 +242,7 @@ export default function Dashboard() {
     setTimeout(() => {
       setProcessing(false);
       navigate("/yolov8-detection");
-    }, 1500);
+    }, 1200);
   };
 
   // Save current session to localStorage history and reset everything
@@ -233,12 +287,13 @@ export default function Dashboard() {
 
   const handleUnselectImage = () => {
     setPreviewUrl("");
+    setZipData(null);
     setSelectedPresetIdx(-1);
     setCustomDetectedElements(null);
     setCustomScreenshot(null);
     setUploadSuccess(false);
     ["siteSense_screenshot", "siteSense_detected_elements",
-      "siteSense_classification", "siteSense_ux_description"].forEach(k => {
+      "siteSense_classification", "siteSense_ux_description", "siteSense_zip_data", "siteSense_zip_download"].forEach(k => {
         localStorage.removeItem(k);
         sessionStorage.removeItem(k);
       });
@@ -387,7 +442,80 @@ export default function Dashboard() {
                 position: "relative",
                 overflow: "hidden"
               }}>
-                {previewUrl ? (
+                {zipData || previewUrl === "ZIP_ARCHIVE_ACTIVE" ? (
+                  <div style={{
+                    width: "100%", maxWidth: "520px",
+                    backgroundColor: "rgba(11, 15, 26, 0.8)",
+                    border: "1px solid rgba(59, 130, 246, 0.4)",
+                    borderRadius: "20px", padding: "32px 24px",
+                    display: "flex", flexDirection: "column", alignItems: "center", gap: "20px",
+                    position: "relative", backdropFilter: "blur(12px)",
+                    boxShadow: "0 20px 40px rgba(0,0,0,0.6), 0 0 30px rgba(59, 130, 246, 0.15)"
+                  }}>
+                    {/* ❌ OVERLAY CROSS MARK BUTTON TO UNSELECT ZIP ARCHIVE */}
+                    <button
+                      type="button"
+                      onClick={handleUnselectImage}
+                      title="Unselect ZIP File"
+                      style={{
+                        position: "absolute",
+                        top: "16px",
+                        right: "16px",
+                        zIndex: 30,
+                        width: "36px",
+                        height: "36px",
+                        borderRadius: "50%",
+                        backgroundColor: "rgba(10, 6, 20, 0.85)",
+                        border: "1px solid rgba(239, 68, 68, 0.4)",
+                        color: "#f87171",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                        boxShadow: "0 4px 20px rgba(0,0,0,0.7)",
+                        transition: "all 0.2s ease"
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = "#ef4444";
+                        e.currentTarget.style.color = "#ffffff";
+                        e.currentTarget.style.borderColor = "#ef4444";
+                        e.currentTarget.style.transform = "scale(1.1)";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = "rgba(10, 6, 20, 0.85)";
+                        e.currentTarget.style.color = "#f87171";
+                        e.currentTarget.style.borderColor = "rgba(239, 68, 68, 0.4)";
+                        e.currentTarget.style.transform = "scale(1)";
+                      }}
+                    >
+                      <X style={{ width: "18px", height: "18px" }} />
+                    </button>
+
+                    {/* ZIP Icon Badge */}
+                    <div style={{
+                      width: "64px", height: "64px", borderRadius: "18px",
+                      backgroundColor: "rgba(59, 130, 246, 0.15)",
+                      border: "1px solid rgba(59, 130, 246, 0.4)",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      boxShadow: "0 0 24px rgba(59, 130, 246, 0.25)"
+                    }}>
+                      <FileArchive style={{ width: "32px", height: "32px", color: "#60a5fa" }} />
+                    </div>
+
+                    {/* File Details */}
+                    <div style={{ textAlign: "center" }}>
+                      <span style={{ fontSize: "11px", fontFamily: "monospace", color: "#60a5fa", fontWeight: "800", backgroundColor: "rgba(59, 130, 246, 0.2)", padding: "3px 10px", borderRadius: "6px", textTransform: "uppercase" }}>
+                        📦 ZIP ARCHIVE SELECTED
+                      </span>
+                      <h3 style={{ fontSize: "18px", fontWeight: "800", color: "#ffffff", marginTop: "10px", marginBottom: "6px" }}>
+                        {zipData?.zip_file_name || zipData?.zip_name || "Project Archive.zip"}
+                      </h3>
+                      <p style={{ fontSize: "12px", color: "#9ca3af", margin: 0, lineHeight: "1.5" }}>
+                        {zipData?.total_files_scanned || (zipData?.file_diffs ? zipData.file_diffs.length : 3)} project files scanned &amp; ready. Click <strong>"Initialize Layout Scan"</strong> below to inspect.
+                      </p>
+                    </div>
+                  </div>
+                ) : previewUrl ? (
                   <>
                     {/*  OVERLAY CROSS MARK BUTTON TO UNSELECT IMAGE */}
                     <button
@@ -431,7 +559,7 @@ export default function Dashboard() {
                     >
                       <X style={{ width: "20px", height: "20px" }} />
                     </button>
-                    {/*  RENDER CLEAN UNANNOTATED SELECTED IMAGE (IMAGE 2) WITHOUT OVERLAY BOXES */}
+                    {/* RENDER CLEAN UNANNOTATED SELECTED IMAGE (IMAGE 2) WITHOUT OVERLAY BOXES */}
                     <BoundingBoxView screenshot={previewUrl} boxes={[]} />
                   </>
                 ) : (
